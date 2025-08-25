@@ -228,10 +228,7 @@ class BasicMaster : public Node, protected ::std::map<uint8_t, DriverBase*> {
      */
     void
     WriteEvent() {
-      if (id_)
-        master_->TpdoWriteEvent(id_, idx_, subidx_);
-      else
-        master_->WriteEvent(idx_, subidx_);
+      master_->TpdoWriteEvent(id_, idx_, subidx_);
     }
 
     /**
@@ -246,10 +243,7 @@ class BasicMaster : public Node, protected ::std::map<uint8_t, DriverBase*> {
      */
     void
     WriteEvent(::std::error_code& ec) noexcept {
-      if (id_)
-        master_->TpdoWriteEvent(id_, idx_, subidx_, ec);
-      else
-        master_->WriteEvent(idx_, subidx_, ec);
+      master_->TpdoWriteEvent(id_, idx_, subidx_, ec);
     }
 
    private:
